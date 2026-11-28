@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#FAFAFA" />
-  <script>try{var t=localStorage.getItem("theme-preference");if(t==="light"||t==="dark"){document.querySelector('meta[name="color-scheme"]').content=t;}var d=t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.querySelector('meta[name="theme-color"]').content=d?"#111113":"#FAFAFA";}catch(e){}</script>
+  <script>try{var r=document.documentElement,t=localStorage.getItem("theme-preference");if(t==="light"||t==="dark"){document.querySelector('meta[name="color-scheme"]').content=t;r.setAttribute("data-theme",t);}var d=t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.querySelector('meta[name="theme-color"]').content=d?"#111113":"#FAFAFA";}catch(e){}</script>
 
   <!-- SEO -->
   <title>Juntang — Practical Tools &amp; Apps</title>
@@ -74,7 +74,7 @@
 
   <!-- Security -->
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' https://plausible.io 'sha256-drIu7ZfdB2sgz4pj+GQ3Z/wDtYG4Ptyz3a03/bS4tHI='; connect-src https://plausible.io; object-src 'none'; base-uri 'none';" />
+    content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' https://plausible.io 'sha256-6WhDJtTuIZl4+aG9P8+ij86w8H1d6JI8J9L+B+K6WRo='; connect-src https://plausible.io; object-src 'none'; base-uri 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
 
   <!-- Icons -->
@@ -82,7 +82,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=20261128" />
 
   <!-- Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -519,7 +519,7 @@
   </footer>
 
   <!-- Script (deferred for performance) -->
-  <script src="js/main.js" defer></script>
+  <script src="js/main.js?v=20261128" defer></script>
 
 </body>
 </html>

@@ -68,6 +68,7 @@
   --transition-slow: 400ms ease;
 }
 
+:root[data-theme="dark"],
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {
   color-scheme: dark;
   --bg-primary:      var(--bg-primary-dark);
@@ -88,12 +89,13 @@
   --shadow-lg:       var(--shadow-lg-dark);
 }
 
+:root[data-theme="light"],
 :root:has(> head > meta[name="color-scheme"][content="light"]) {
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+  :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) {
     --bg-primary:      var(--bg-primary-dark);
     --bg-secondary:    var(--bg-secondary-dark);
     --bg-card:         var(--bg-card-dark);
@@ -177,8 +179,9 @@ ul {
 }
 
 /* ---------- Accessibility Utilities & Focus ---------- */
-.visually-hidden:where(:not(:focus-within, :active)) {
+.visually-hidden {
   position: absolute !important;
+  clip: rect(0, 0, 0, 0) !important;
   clip-path: inset(50%) !important;
   overflow: hidden !important;
   width: 1px !important;
@@ -189,19 +192,27 @@ ul {
   white-space: nowrap !important;
 }
 
-.skip-link:focus-visible {
-  position: fixed;
+.skip-link.visually-hidden:focus-visible,
+.skip-link.visually-hidden:active {
+  position: fixed !important;
   top: 12px;
   left: 16px;
   z-index: 200;
-  padding: 10px 16px;
+  clip: auto !important;
+  clip-path: none !important;
+  overflow: visible !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 10px 16px !important;
   border-radius: var(--radius-sm);
   background-color: var(--bg-card);
   color: var(--text-primary);
-  border: 1px solid var(--border-hover);
+  border: 1px solid var(--border-hover) !important;
   box-shadow: var(--shadow-md);
   font-size: 0.875rem;
   font-weight: 500;
+  white-space: normal !important;
 }
 
 :where(a:any-link, button, [tabindex="-1"]):focus-visible {
@@ -235,7 +246,6 @@ section[id] {
   height: 64px;
   display: flex;
   align-items: center;
-  isolation: isolate;
   overflow: visible;
 }
 
@@ -244,26 +254,16 @@ section[id] {
   top: 0;
   left: 0;
   right: 0;
-  z-index: -1;
-  height: 80px;
+  z-index: 0;
+  height: 84px;
   pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.navbar.scrolled .navbar-blur {
-  opacity: 1;
 }
 
 .navbar-blur::after {
   content: "";
   position: absolute;
-  top: -20px;
-  right: -20px;
-  bottom: -20px;
-  left: -20px;
+  inset: 0;
   pointer-events: none;
-  filter: blur(12px);
   background: linear-gradient(
     to bottom,
     var(--bg-primary) 0%,
@@ -272,25 +272,24 @@ section[id] {
   background: linear-gradient(
     to bottom,
     color-mix(in srgb, var(--bg-primary) 100%, transparent) 0%,
-    color-mix(in srgb, var(--bg-primary) 85%, transparent) 20%,
-    color-mix(in srgb, var(--bg-primary) 55%, transparent) 45%,
-    color-mix(in srgb, var(--bg-primary) 30%, transparent) 70%,
+    color-mix(in srgb, var(--bg-primary) 88%, transparent) 22%,
+    color-mix(in srgb, var(--bg-primary) 64%, transparent) 46%,
+    color-mix(in srgb, var(--bg-primary) 36%, transparent) 70%,
+    color-mix(in srgb, var(--bg-primary) 12%, transparent) 88%,
     transparent 100%
   );
-  transition: opacity 0.2s ease;
 }
 
 .navbar-blur-layer {
   position: absolute;
   inset: 0;
   background: transparent;
-  backdrop-filter: blur(var(--header-blur));
   -webkit-backdrop-filter: blur(var(--header-blur));
-  mask-repeat: no-repeat;
-  mask-size: 100% 100%;
+  backdrop-filter: blur(var(--header-blur));
   -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
   -webkit-mask-size: 100% 100%;
-  transition: opacity 0.2s ease;
+  mask-size: 100% 100%;
 }
 
 .navbar-blur-layer--1 {
@@ -377,6 +376,7 @@ section[id] {
 
 /* Theme Toggle */
 .theme-toggle {
+  position: relative;
   min-inline-size: 36px;
   min-block-size: 36px;
   width: 36px;
@@ -408,12 +408,14 @@ section[id] {
 .theme-option-dark  { display: inline-flex; align-items: center; justify-content: center; }
 .theme-option-light { display: none; }
 
+:root[data-theme="dark"] .theme-option-dark,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-option-dark  { display: none; }
+:root[data-theme="dark"] .theme-option-light,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-option-light { display: inline-flex; align-items: center; justify-content: center; }
 
 @media (prefers-color-scheme: dark) {
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-option-dark  { display: none; }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-option-light { display: inline-flex; align-items: center; justify-content: center; }
+  :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-option-dark  { display: none; }
+  :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-option-light { display: inline-flex; align-items: center; justify-content: center; }
 }
 
 /* ---------- Hero Section ---------- */

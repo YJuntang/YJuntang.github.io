@@ -44,6 +44,11 @@
 
   function syncThemeMeta() {
     const stored = getStoredScheme();
+    if (stored) {
+      document.documentElement.setAttribute('data-theme', stored);
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
     if (colorMeta) {
       colorMeta.content = stored || 'light dark';
     }
