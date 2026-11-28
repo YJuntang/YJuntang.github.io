@@ -5,50 +5,85 @@
 (function () {
   'use strict';
 
-  // ── Dark Mode ────────────────────────────────────────────────
+  // ── Dark Mode Toggle (System default + explicit override) ───
 
-  const html         = document.documentElement;
-  const themeToggle  = document.getElementById('theme-toggle');
-  const STORAGE_KEY  = 'kh-theme';
+  const themeToggle    = document.getElementById('theme-toggle');
+  const colorMeta      = document.querySelector('meta[name="color-scheme"]');
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  const STORAGE_KEY    = 'theme-preference';
+  const darkQuery      = window.matchMedia('(prefers-color-scheme: dark)');
 
-  function getSystemTheme() {
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  function getSystemScheme() {
+    return darkQuery.matches ? 'dark' : 'light';
   }
 
-  function applyTheme(theme) {
-    html.setAttribute('data-theme', theme);
-    localStorage.setItem(STORAGE_KEY, theme);
+  function getStoredScheme() {
+    try {
+      const value = localStorage.getItem(STORAGE_KEY);
+      return value === 'light' || value === 'dark' ? value : null;
+    } catch {
+      return null;
+    }
   }
 
-  function initTheme() {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    applyTheme(saved || getSystemTheme());
+  function setStoredScheme(theme) {
+    try {
+      if (theme) {
+        localStorage.setItem(STORAGE_KEY, theme);
+      } else {
+        localStorage.removeItem(STORAGE_KEY);
+      }
+    } catch {
+      // Storage disabled or blocked; runtime toggle still applies
+    }
+  }
+
+  function getEffectiveScheme() {
+    return getStoredScheme() || getSystemScheme();
+  }
+
+  function syncThemeMeta() {
+    const stored = getStoredScheme();
+    if (colorMeta) {
+      colorMeta.content = stored || 'light dark';
+    }
+    if (themeColorMeta) {
+      themeColorMeta.content = (stored || getSystemScheme()) === 'dark' ? '#111113' : '#FAFAFA';
+    }
   }
 
   function toggleTheme() {
-    const current = html.getAttribute('data-theme');
-    applyTheme(current === 'dark' ? 'light' : 'dark');
+    const target = getEffectiveScheme() === 'dark' ? 'light' : 'dark';
+    // Store only when diverging from current OS preference; revert to system when matching
+    setStoredScheme(target !== getSystemScheme() ? target : null);
+    syncThemeMeta();
   }
 
-  initTheme();
+  syncThemeMeta();
 
   if (themeToggle) {
     themeToggle.addEventListener('click', toggleTheme);
   }
 
-  // Sync with system changes (if user hasn't manually set a preference)
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
-    if (!localStorage.getItem(STORAGE_KEY)) {
-      applyTheme(e.matches ? 'dark' : 'light');
+  darkQuery.addEventListener('change', function () {
+    // Keep any explicit stored override intact; only refresh browser chrome color when following system
+    if (!getStoredScheme()) {
+      syncThemeMeta();
     }
   });
 
-  // ── Navbar Scroll Effect ─────────────────────────────────────
+  window.addEventListener('storage', function (e) {
+    if (e.key === STORAGE_KEY) {
+      syncThemeMeta();
+    }
+  });
+
+  // ── Navbar Scroll Blur Visibility ────────────────────────────
 
   const navbar = document.getElementById('navbar');
 
   function handleNavbarScroll() {
-    if (window.scrollY > 20) {
+    if (window.scrollY > 4) {
       navbar.classList.add('scrolled');
     } else {
       navbar.classList.remove('scrolled');
@@ -57,36 +92,22 @@
 
   if (navbar) {
     window.addEventListener('scroll', handleNavbarScroll, { passive: true });
-    handleNavbarScroll(); // Run on init
+    handleNavbarScroll();
   }
 
-  // ── Smooth Scroll with Header Offset ────────────────────────
-
-  document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
-    anchor.addEventListener('click', function (e) {
-      const targetId = this.getAttribute('href').slice(1);
-      const target   = document.getElementById(targetId);
-      if (!target) return;
-
-      e.preventDefault();
-      const offset     = 72; // navbar height
-      const targetTop  = target.getBoundingClientRect().top + window.scrollY - offset;
-
-      window.scrollTo({ top: targetTop, behavior: 'smooth' });
-    });
-  });
-
-  // ── Scroll-triggered Animations ──────────────────────────────
+  // ── Scroll-triggered Animations (Progressive Enhancement) ────
 
   const animatedEls = document.querySelectorAll('.animate-on-scroll');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if ('IntersectionObserver' in window && animatedEls.length > 0) {
+  if (!prefersReducedMotion && 'IntersectionObserver' in window && animatedEls.length > 0) {
+    const viewportThreshold = window.innerHeight * 0.92;
     const observer = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target); // Animate once
+            entry.target.classList.remove('is-hidden');
+            observer.unobserve(entry.target);
           }
         });
       },
@@ -94,12 +115,10 @@
     );
 
     animatedEls.forEach(function (el) {
-      observer.observe(el);
-    });
-  } else {
-    // Fallback for no IntersectionObserver support
-    animatedEls.forEach(function (el) {
-      el.classList.add('visible');
+      if (el.getBoundingClientRect().top > viewportThreshold) {
+        el.classList.add('is-hidden');
+        observer.observe(el);
+      }
     });
   }
 

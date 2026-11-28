@@ -1,31 +1,33 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#FAFAFA" />
+  <script>try{var t=localStorage.getItem("theme-preference");if(t==="light"||t==="dark"){document.querySelector('meta[name="color-scheme"]').content=t;}var d=t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.querySelector('meta[name="theme-color"]').content=d?"#111113":"#FAFAFA";}catch(e){}</script>
 
   <!-- SEO -->
-  <title>Juntang</title>
+  <title>Juntang — Practical Tools &amp; Apps</title>
   <meta name="description" content="Juntang builds practical, privacy-minded tools including Syntax2DrawIO, UnLink, and RentSplit." />
   <meta name="author" content="Juntang" />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#111113" />
   <link rel="canonical" href="https://yjuntang.github.io/" />
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Juntang" />
+  <meta property="og:title" content="Juntang — Practical Tools &amp; Apps" />
   <meta property="og:description" content="Practical, privacy-minded tools including Syntax2DrawIO, UnLink, and RentSplit by Juntang." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://yjuntang.github.io/" />
   <meta property="og:image" content="https://yjuntang.github.io/assets/og-banner.png" />
-  <meta property="og:image:width" content="1024" />
-  <meta property="og:image:height" content="1024" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Juntang portfolio preview" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Juntang" />
+  <meta name="twitter:title" content="Juntang — Practical Tools &amp; Apps" />
   <meta name="twitter:description" content="Juntang builds practical, privacy-minded tools including Syntax2DrawIO, UnLink, and RentSplit." />
   <meta name="twitter:image" content="https://yjuntang.github.io/assets/og-banner.png" />
   <meta name="twitter:image:alt" content="Juntang portfolio preview" />
@@ -72,34 +74,41 @@
 
   <!-- Security -->
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' https://plausible.io 'sha256-1YHzlbvE58FVm7z+BPqKByGXjYyJxAFdI7gY++aEt9M='; connect-src https://plausible.io;" />
-  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-  <meta name="referrer" content="no-referrer" />
+    content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' https://plausible.io 'sha256-drIu7ZfdB2sgz4pj+GQ3Z/wDtYG4Ptyz3a03/bS4tHI='; connect-src https://plausible.io; object-src 'none'; base-uri 'none';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
 
+  <!-- Icons -->
   <link rel="icon" type="image/svg+xml" href="assets/site-icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="css/style.css" />
 
-  <!-- Preload font -->
+  <!-- Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet" />
 
   <!-- Analytics -->
   <script defer data-domain="yjuntang.github.io" src="https://plausible.io/js/script.js"></script>
 </head>
 <body>
 
-  <!-- Progressive Blur Effects -->
-  <div class="progressive-blur-top" aria-hidden="true"></div>
-  <div class="progressive-blur-bottom" aria-hidden="true"></div>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to content</a>
 
   <!-- ═══════════════ NAVIGATION ═══════════════ -->
   <header>
-    <nav id="navbar" class="navbar" role="navigation" aria-label="Main navigation">
+    <nav id="navbar" class="navbar" aria-label="Primary">
+      <div class="navbar-blur" aria-hidden="true">
+        <div class="navbar-blur-layer navbar-blur-layer--1"></div>
+        <div class="navbar-blur-layer navbar-blur-layer--2"></div>
+        <div class="navbar-blur-layer navbar-blur-layer--3"></div>
+        <div class="navbar-blur-layer navbar-blur-layer--4"></div>
+        <div class="navbar-blur-layer navbar-blur-layer--5"></div>
+      </div>
+
       <div class="container">
-        <a href="#" class="nav-logo" aria-label="Jun homepage">Juntang</a>
+        <a href="#hero" class="nav-logo">Juntang</a>
 
         <ul class="nav-links" role="list">
           <li><a href="#apps">Projects</a></li>
@@ -111,32 +120,36 @@
           <button
             id="theme-toggle"
             class="theme-toggle"
-            aria-label="Toggle dark mode"
-            title="Toggle dark mode"
+            type="button"
+            title="Toggle color theme"
           >
-            <!-- Moon icon (shown in light mode) -->
-            <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-            </svg>
-            <!-- Sun icon (shown in dark mode) -->
-            <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="5"/>
-              <line x1="12" y1="1" x2="12" y2="3"/>
-              <line x1="12" y1="21" x2="12" y2="23"/>
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-              <line x1="1" y1="12" x2="3" y2="12"/>
-              <line x1="21" y1="12" x2="23" y2="12"/>
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-            </svg>
+            <span class="theme-option-dark">
+              <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              </svg>
+              <span class="visually-hidden">Switch to dark theme</span>
+            </span>
+            <span class="theme-option-light">
+              <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="5"/>
+                <line x1="12" y1="1" x2="12" y2="3"/>
+                <line x1="12" y1="21" x2="12" y2="23"/>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                <line x1="1" y1="12" x2="3" y2="12"/>
+                <line x1="21" y1="12" x2="23" y2="12"/>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+              </svg>
+              <span class="visually-hidden">Switch to light theme</span>
+            </span>
           </button>
         </div>
       </div>
     </nav>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
 
     <!-- ═══════════════ HERO ═══════════════ -->
     <section class="hero" id="hero" aria-label="Introduction">
@@ -144,7 +157,9 @@
         <h1 class="hero-headline">
           An app journal for my<br /><span>journey.</span>
         </h1>
-
+        <p class="hero-sub">
+          Practical, privacy-minded tools for web, desktop, and Android — built without clutter or tracking.
+        </p>
 
         <a href="#apps" class="hero-cta" id="hero-cta-btn">
           Browse Projects
@@ -171,7 +186,7 @@
             <span class="featured-badge">Featured</span>
             <div class="app-card-top">
               <div class="app-icon">
-                <img src="assets/syntax2drawio-app-icon.svg" alt="Syntax2DrawIO app icon" width="56" height="56" />
+                <img src="assets/syntax2drawio-app-icon.svg" alt="Syntax2DrawIO app icon" width="56" height="56" decoding="async" />
               </div>
               <div>
                 <h3 class="app-name">Syntax2DrawIO</h3>
@@ -197,7 +212,6 @@
                   class="app-link"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Use Syntax2DrawIO web app"
                   id="syntax2drawio-web-link"
                 >
                   Use web app
@@ -211,7 +225,7 @@
                   class="app-link app-link-secondary"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="View Syntax2DrawIO on GitHub"
+                  aria-label="Syntax2DrawIO on GitHub"
                   id="syntax2drawio-github-link"
                 >
                   GitHub
@@ -224,7 +238,10 @@
           <article class="app-card animate-on-scroll animate-delay-2" id="app-unlink">
             <div class="app-card-top">
               <div class="app-icon">
-                <img src="assets/unlink-icon.png" alt="UnLink app icon" width="56" height="56" />
+                <picture>
+                  <source srcset="assets/unlink-icon.webp" type="image/webp" />
+                  <img src="assets/unlink-icon.png" alt="UnLink app icon" width="56" height="56" loading="lazy" decoding="async" />
+                </picture>
               </div>
               <div>
                 <h3 class="app-name">UnLink</h3>
@@ -244,20 +261,32 @@
             </div>
 
             <div class="app-card-footer">
-              <a
-                href="https://github.com/YJuntang/UnLink"
-                class="app-link"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="View UnLink on GitHub"
-                id="unlink-github-link"
-              >
-                View on GitHub
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12"/>
-                  <polyline points="12 5 19 12 12 19"/>
-                </svg>
-              </a>
+              <div class="app-link-row">
+                <a
+                  href="https://github.com/YJuntang/UnLink"
+                  class="app-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="UnLink on GitHub"
+                  id="unlink-github-link"
+                >
+                  View on GitHub
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                  </svg>
+                </a>
+                <a
+                  href="https://github.com/YJuntang/UnLink/releases/latest"
+                  class="app-link app-link-secondary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Download UnLink APK release"
+                  id="unlink-release-link"
+                >
+                  Download APK
+                </a>
+              </div>
             </div>
           </article>
 
@@ -265,7 +294,10 @@
           <article class="app-card animate-on-scroll animate-delay-3" id="app-rentsplit">
             <div class="app-card-top">
               <div class="app-icon">
-                <img src="assets/rent-split-icon.png" alt="RentSplit app icon" width="56" height="56" />
+                <picture>
+                  <source srcset="assets/rent-split-icon.webp" type="image/webp" />
+                  <img src="assets/rent-split-icon.png" alt="RentSplit app icon" width="56" height="56" loading="lazy" decoding="async" />
+                </picture>
               </div>
               <div>
                 <h3 class="app-name">RentSplit</h3>
@@ -285,27 +317,44 @@
             </div>
 
             <div class="app-card-footer">
-              <a
-                href="https://github.com/YJuntang/RentSplit"
-                class="app-link"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="View RentSplit on GitHub"
-                id="rentsplit-github-link"
-              >
-                View on GitHub
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12"/>
-                  <polyline points="12 5 19 12 12 19"/>
-                </svg>
-              </a>
+              <div class="app-link-row">
+                <a
+                  href="https://github.com/YJuntang/RentSplit"
+                  class="app-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="RentSplit on GitHub"
+                  id="rentsplit-github-link"
+                >
+                  View on GitHub
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                  </svg>
+                </a>
+                <a
+                  href="https://github.com/YJuntang/RentSplit/releases/latest"
+                  class="app-link app-link-secondary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Download RentSplit APK release"
+                  id="rentsplit-release-link"
+                >
+                  Download APK
+                </a>
+              </div>
             </div>
           </article>
 
           <!-- ── Currently exploring card ── -->
           <article class="app-card app-card-muted animate-on-scroll animate-delay-3" id="app-coming-soon">
             <div class="app-card-top">
-              <div class="app-icon-placeholder" aria-hidden="true">→</div>
+              <div class="app-icon-placeholder" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </div>
               <div>
                 <h3 class="app-name">Currently exploring</h3>
                 <p class="app-platform">Next experiments</p>
@@ -347,17 +396,13 @@
           <div class="about-text animate-on-scroll">
             <p class="section-label">About</p>
             <h2 class="section-title">Building tools I'd actually use</h2>
-            
+
             <p class="about-body">
               I build practical tools for problems I actually run into.
             </p>
 
             <p class="about-body">
-              My work spans privacy utilities, offline-first Android apps, and developer tools for cleaner everyday workflows.
-            </p>
-
-            <p class="about-body">
-              My work spans Kotlin, Jetpack Compose, TypeScript, React, Rust, Tauri, Mermaid, PlantUML, and Draw.io workflows.
+              From offline-first Android utilities to browser and desktop developer tools, everything here prioritizes privacy, speed, and clean interfaces over bloat.
             </p>
 
             <div class="tech-stack" aria-label="Technologies Juntang uses">
@@ -377,7 +422,16 @@
             <div class="about-card-stack">
               <div class="stack-card stack-card-1"></div>
               <div class="stack-card stack-card-2"></div>
-              <div class="stack-card stack-card-3">🔗</div>
+              <div class="stack-card stack-card-3">
+                <svg class="stack-emblem" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+                  <rect x="10" y="14" width="26" height="22" rx="6" stroke="currentColor" stroke-width="2.5" opacity="0.85"/>
+                  <rect x="44" y="44" width="26" height="22" rx="6" stroke="var(--accent)" stroke-width="2.5"/>
+                  <path d="M36 25h8a6 6 0 0 1 6 6v13" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+                  <circle cx="57" cy="25" r="7" stroke="var(--accent)" stroke-width="2.5" opacity="0.85"/>
+                  <line x1="16" y1="53" x2="34" y2="53" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+                  <line x1="16" y1="60" x2="28" y2="60" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity="0.35"/>
+                </svg>
+              </div>
             </div>
           </div>
 
@@ -451,7 +505,7 @@
   </main>
 
   <!-- ═══════════════ FOOTER ═══════════════ -->
-  <footer class="footer" role="contentinfo">
+  <footer class="footer">
     <div class="container">
       <p class="footer-copy">© 2026 Juntang. All rights reserved.</p>
       <a href="#hero" class="footer-back" aria-label="Back to top">
