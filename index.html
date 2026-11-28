@@ -82,7 +82,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=20261128" />
+  <link rel="stylesheet" href="css/style.css?v=20261129" />
 
   <!-- Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -154,6 +154,7 @@
     <!-- ═══════════════ HERO ═══════════════ -->
     <section class="hero" id="hero" aria-label="Introduction">
       <div class="container">
+        <p class="hero-eyebrow">Open-source utilities · Web, Desktop &amp; Android</p>
         <h1 class="hero-headline">
           An app journal for my<br /><span>journey.</span>
         </h1>
@@ -172,7 +173,7 @@
     </section>
 
     <!-- ═══════════════ PROJECTS SHOWCASE ═══════════════ -->
-    <section class="apps" id="apps" aria-label="Projects showcase">
+    <section class="apps" id="apps" tabindex="-1" aria-label="Projects showcase">
       <div class="container">
         <div class="apps-header animate-on-scroll">
           <p class="section-label">Projects</p>
@@ -184,52 +185,83 @@
           <!-- App Card: Syntax2DrawIO -->
           <article class="app-card app-card-featured animate-on-scroll animate-delay-1" id="app-syntax2drawio">
             <span class="featured-badge">Featured</span>
-            <div class="app-card-top">
-              <div class="app-icon">
-                <img src="assets/syntax2drawio-app-icon.svg?v=b3814af2" alt="Syntax2DrawIO app icon" width="56" height="56" decoding="async" />
+            <div class="featured-layout">
+              <div class="featured-body">
+                <div class="app-card-top">
+                  <div class="app-icon">
+                    <img src="assets/syntax2drawio-app-icon.svg?v=b3814af2" alt="Syntax2DrawIO app icon" width="56" height="56" decoding="async" />
+                  </div>
+                  <div>
+                    <h3 class="app-name">Syntax2DrawIO</h3>
+                    <p class="app-platform">Web / Desktop</p>
+                  </div>
+                </div>
+
+                <p class="app-description">
+                  Convert Mermaid and PlantUML diagrams into editable Draw.io files. Built as a TypeScript web app with a Tauri desktop shell, export diagnostics, and privacy-aware rendering.
+                </p>
+
+                <div class="app-tags">
+                  <span class="tag">TypeScript</span>
+                  <span class="tag">Rust</span>
+                  <span class="tag">Diagrams</span>
+                  <span class="tag">Open Source</span>
+                </div>
+
+                <div class="app-card-footer">
+                  <div class="app-link-row">
+                    <a
+                      href="https://syntax2drawio.pages.dev"
+                      class="app-link"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      id="syntax2drawio-web-link"
+                    >
+                      Use web app
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                      </svg>
+                    </a>
+                    <a
+                      href="https://github.com/YJuntang/Syntax2DrawIO"
+                      class="app-link app-link-secondary"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Syntax2DrawIO on GitHub"
+                      id="syntax2drawio-github-link"
+                    >
+                      GitHub
+                    </a>
+                  </div>
+                </div>
               </div>
-              <div>
-                <h3 class="app-name">Syntax2DrawIO</h3>
-                <p class="app-platform">Web / Desktop</p>
-              </div>
-            </div>
 
-            <p class="app-description">
-              Convert Mermaid and PlantUML diagrams into editable Draw.io files. Built as a TypeScript web app with a Tauri desktop shell, export diagnostics, and privacy-aware rendering.
-            </p>
-
-            <div class="app-tags">
-              <span class="tag">TypeScript</span>
-              <span class="tag">Rust</span>
-              <span class="tag">Diagrams</span>
-              <span class="tag">Open Source</span>
-            </div>
-
-            <div class="app-card-footer">
-              <div class="app-link-row">
-                <a
-                  href="https://syntax2drawio.pages.dev"
-                  class="app-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  id="syntax2drawio-web-link"
-                >
-                  Use web app
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <div class="featured-schematic" aria-hidden="true">
+                <div class="schematic-pane schematic-code">
+                  <span class="schematic-label">Mermaid / PlantUML</span>
+                  <code>flowchart LR</code>
+                  <code>  A --&gt; B{Parse}</code>
+                  <code>  B --&gt; C[Draw.io]</code>
+                </div>
+                <div class="schematic-arrow">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
                     <line x1="5" y1="12" x2="19" y2="12"/>
                     <polyline points="12 5 19 12 12 19"/>
                   </svg>
-                </a>
-                <a
-                  href="https://github.com/YJuntang/Syntax2DrawIO"
-                  class="app-link app-link-secondary"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Syntax2DrawIO on GitHub"
-                  id="syntax2drawio-github-link"
-                >
-                  GitHub
-                </a>
+                </div>
+                <div class="schematic-pane schematic-diagram">
+                  <span class="schematic-label">Editable .drawio</span>
+                  <svg class="schematic-canvas" viewBox="0 0 180 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="6" y="23" width="48" height="30" rx="7" class="node-box"/>
+                    <path d="M54 38h16" class="node-edge"/>
+                    <polygon points="88,18 110,38 88,58 66,38" class="node-accent"/>
+                    <path d="M110 38h16" class="node-edge"/>
+                    <rect x="126" y="23" width="48" height="30" rx="7" class="node-box"/>
+                    <line x1="17" y1="38" x2="43" y2="38" class="node-line"/>
+                    <line x1="137" y1="38" x2="163" y2="38" class="node-line"/>
+                  </svg>
+                </div>
               </div>
             </div>
           </article>
@@ -255,7 +287,6 @@
 
             <div class="app-tags">
               <span class="tag">Privacy</span>
-              <span class="tag">Utility</span>
               <span class="tag">Android</span>
               <span class="tag">Open Source</span>
             </div>
@@ -311,7 +342,6 @@
 
             <div class="app-tags">
               <span class="tag">Finance</span>
-              <span class="tag">Utility</span>
               <span class="tag">Android</span>
               <span class="tag">Open Source</span>
             </div>
@@ -378,6 +408,10 @@
                 id="currently-exploring-github-link"
               >
                 Follow along
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
               </a>
             </div>
           </article>
@@ -389,7 +423,7 @@
     </section>
 
     <!-- ═══════════════ ABOUT ═══════════════ -->
-    <section class="about" id="about" aria-label="About Juntang">
+    <section class="about" id="about" tabindex="-1" aria-label="About Juntang">
       <div class="container">
         <div class="about-grid">
 
@@ -431,6 +465,7 @@
                   <line x1="16" y1="53" x2="34" y2="53" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
                   <line x1="16" y1="60" x2="28" y2="60" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity="0.35"/>
                 </svg>
+                <span class="stack-caption">Local · Fast · Open</span>
               </div>
             </div>
           </div>
@@ -440,14 +475,16 @@
     </section>
 
     <!-- ═══════════════ CONTACT ═══════════════ -->
-    <section class="contact" id="contact" aria-label="Contact and social links">
+    <section class="contact" id="contact" tabindex="-1" aria-label="Contact and social links">
       <div class="container">
-        <div class="contact-inner animate-on-scroll">
-          <p class="section-label">Contact</p>
-          <h2 class="section-title">Get in touch</h2>
-          <p class="section-subtitle">
-            Find the code on GitHub, or reach out if you have questions, ideas, or just want to say hi.
-          </p>
+        <div class="contact-card animate-on-scroll">
+          <div class="contact-copy">
+            <p class="section-label">Contact</p>
+            <h2 class="section-title">Get in touch</h2>
+            <p class="section-subtitle">
+              Find the code on GitHub, or reach out if you have questions, ideas, or just want to say hi.
+            </p>
+          </div>
 
           <div class="social-links">
             <!-- YJuntang GitHub -->
@@ -519,7 +556,7 @@
   </footer>
 
   <!-- Script (deferred for performance) -->
-  <script src="js/main.js?v=20261128" defer></script>
+  <script src="js/main.js?v=20261129" defer></script>
 
 </body>
 </html>

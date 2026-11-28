@@ -83,21 +83,67 @@
     }
   });
 
-  // ── Navbar Scroll Blur Visibility ────────────────────────────
+  // ── Scrollspy Active Section Tracking ────────────────────────
 
-  const navbar = document.getElementById('navbar');
+  const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+  const sections = Array.from(document.querySelectorAll('main section[id]'));
+  const heroEl   = document.getElementById('hero');
 
-  function handleNavbarScroll() {
-    if (window.scrollY > 4) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
+  function updateHeroState() {
+    if (!heroEl) return;
+    const rect = heroEl.getBoundingClientRect();
+    document.body.classList.toggle('in-hero', rect.bottom > window.innerHeight * 0.48);
   }
 
-  if (navbar) {
-    window.addEventListener('scroll', handleNavbarScroll, { passive: true });
-    handleNavbarScroll();
+  if (navLinks.length > 0 && sections.length > 0) {
+    updateHeroState();
+    window.addEventListener('scroll', updateHeroState, { passive: true });
+
+    if (window.CSS && CSS.supports('scroll-target-group: auto')) {
+      const syncAriaCurrent = function () {
+        updateHeroState();
+        const inHero = document.body.classList.contains('in-hero');
+        const current = inHero ? null : document.querySelector('.nav-links a:target-current');
+        navLinks.forEach(function (link) {
+          if (link === current) {
+            link.setAttribute('aria-current', 'true');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      };
+
+      syncAriaCurrent();
+      document.addEventListener('scrollend', syncAriaCurrent, { passive: true });
+      window.addEventListener('hashchange', syncAriaCurrent);
+    } else if ('IntersectionObserver' in window) {
+      const setActiveLink = function (id) {
+        navLinks.forEach(function (link) {
+          const isActive = link.getAttribute('href') === '#' + id;
+          link.classList.toggle('target-current', isActive);
+          if (isActive) {
+            link.setAttribute('aria-current', 'true');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      };
+
+      const spyObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              setActiveLink(entry.target.id);
+            }
+          });
+        },
+        { rootMargin: '-40% 0px -50% 0px', threshold: 0 }
+      );
+
+      sections.forEach(function (section) {
+        spyObserver.observe(section);
+      });
+    }
   }
 
   // ── Scroll-triggered Animations (Progressive Enhancement) ────
