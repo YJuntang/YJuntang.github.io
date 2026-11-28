@@ -1,0 +1,20 @@
+{
+  "syntax2drawio": {
+    "repo": "YJuntang/Syntax2DrawIO",
+    "branch": "main",
+    "path": "src-tauri/icons/app-icon.svg",
+    "sha256": "b3814af246e6a32838a3985a33014cc51aa34fb68beb87b4d3d196a9d2093006"
+  },
+  "unlink": {
+    "repo": "YJuntang/UnLink",
+    "branch": "main",
+    "path": "app/src/main/res/drawable/ic_launcher.png",
+    "sha256": "8331e7ed349f2a70d53caac2847909a59f1532ec3af78f3e3974b4a72fd166a5"
+  },
+  "rentsplit": {
+    "repo": "YJuntang/RentSplit",
+    "branch": "main",
+    "path": "app_icon.png",
+    "sha256": "4953d33af2459c68aa3ad7344a494e4e29d48b4ae0da746e2f0f71de5523106b"
+  }
+}
