@@ -8,63 +8,81 @@
   --in-oklab: ;
 
   /* Raw Theme Tokens */
-  --bg-primary-light:    #FAFAFA;
-  --bg-secondary-light:  #FFFFFF;
-  --bg-card-light:       #FFFFFF;
-  --text-primary-light:  #1D1D1F;
-  --text-secondary-light:#5C5C62;
-  --text-tertiary-light: #636369;
-  --accent-light:        #2563EB;
-  --accent-hover-light:  #1D4ED8;
-  --accent-soft-light:   rgba(37, 99, 235, 0.08);
-  --accent-border-light: rgba(37, 99, 235, 0.24);
-  --badge-border-light:  rgba(37, 99, 235, 0.20);
-  --border-light:        rgba(0, 0, 0, 0.08);
-  --border-hover-light:  rgba(0, 0, 0, 0.16);
-  --card-sheen-light:    inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --hero-glow-light:     rgba(0, 0, 0, 0.035);
-  --shadow-sm-light:     0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04);
-  --shadow-md-light:     0 4px 16px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.04);
-  --shadow-lg-light:     0 12px 40px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.05);
+  --bg-primary-light:          #FFFFFF;
+  --bg-surface-light:          #F4F5F7;
+  --bg-secondary-light:        #F6F7F9;
+  --bg-card-light:             #F6F7F9;
+  --bg-card-elevated-light:    #FFFFFF;
+  --bg-tag-light:              rgba(15, 23, 42, 0.055);
+  --text-primary-light:        #18181B;
+  --text-secondary-light:      #52525B;
+  --text-tertiary-light:       #63636E;
+  --btn-primary-bg-light:      #18181B;
+  --btn-primary-bg-hover-light:#27272A;
+  --btn-primary-text-light:    #FFFFFF;
+  --accent-light:              #2563EB;
+  --accent-hover-light:        #1D4ED8;
+  --accent-soft-light:         rgba(37, 99, 235, 0.08);
+  --accent-border-light:       rgba(37, 99, 235, 0.24);
+  --badge-border-light:        rgba(37, 99, 235, 0.20);
+  --border-light:              rgba(15, 23, 42, 0.08);
+  --border-hover-light:        rgba(15, 23, 42, 0.17);
+  --card-sheen-light:          inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --hero-glow-light:           rgba(37, 99, 235, 0.045);
+  --shadow-sm-light:           0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 1px rgba(15, 23, 42, 0.03);
+  --shadow-md-light:           0 6px 20px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-lg-light:           0 14px 36px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.04);
 
-  --bg-primary-dark:     #111113;
-  --bg-secondary-dark:   #1A1A1E;
-  --bg-card-dark:        #222226;
-  --text-primary-dark:   #F5F5F7;
-  --text-secondary-dark: #A8A8AE;
-  --text-tertiary-dark:  #94949B;
-  --accent-dark:         #60A5FA;
-  --accent-hover-dark:   #93BBFD;
-  --accent-soft-dark:    rgba(96, 165, 250, 0.12);
-  --accent-border-dark:  rgba(96, 165, 250, 0.28);
-  --badge-border-dark:   rgba(96, 165, 250, 0.24);
-  --border-dark:         rgba(255, 255, 255, 0.09);
-  --border-hover-dark:   rgba(255, 255, 255, 0.18);
-  --card-sheen-dark:     inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  --hero-glow-dark:      rgba(255, 255, 255, 0.045);
-  --shadow-sm-dark:      0 1px 3px rgba(0, 0, 0, 0.35);
-  --shadow-md-dark:      0 4px 16px rgba(0, 0, 0, 0.45);
-  --shadow-lg-dark:      0 12px 40px rgba(0, 0, 0, 0.55);
+  --bg-primary-dark:           #111113;
+  --bg-surface-dark:           #16161A;
+  --bg-secondary-dark:         #1A1A1F;
+  --bg-card-dark:              #19191E;
+  --bg-card-elevated-dark:     #202026;
+  --bg-tag-dark:               rgba(255, 255, 255, 0.075);
+  --text-primary-dark:         #F5F5F7;
+  --text-secondary-dark:       #A8A8B2;
+  --text-tertiary-dark:        #8E8E98;
+  --btn-primary-bg-dark:       #F5F5F7;
+  --btn-primary-bg-hover-dark: #FFFFFF;
+  --btn-primary-text-dark:     #111113;
+  --accent-dark:               #60A5FA;
+  --accent-hover-dark:         #93BBFD;
+  --accent-soft-dark:          rgba(96, 165, 250, 0.12);
+  --accent-border-dark:        rgba(96, 165, 250, 0.28);
+  --badge-border-dark:         rgba(96, 165, 250, 0.24);
+  --border-dark:               rgba(255, 255, 255, 0.09);
+  --border-hover-dark:         rgba(255, 255, 255, 0.18);
+  --card-sheen-dark:           inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --hero-glow-dark:            rgba(96, 165, 250, 0.065);
+  --shadow-sm-dark:            0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md-dark:            0 6px 20px rgba(0, 0, 0, 0.45);
+  --shadow-lg-dark:            0 14px 36px rgba(0, 0, 0, 0.55);
 
   /* Fallback tokens (Light default) */
-  --bg-primary:      var(--bg-primary-light);
-  --bg-secondary:    var(--bg-secondary-light);
-  --bg-card:         var(--bg-card-light);
-  --text-primary:    var(--text-primary-light);
-  --text-secondary:  var(--text-secondary-light);
-  --text-tertiary:   var(--text-tertiary-light);
-  --accent:          var(--accent-light);
-  --accent-hover:    var(--accent-hover-light);
-  --accent-soft:     var(--accent-soft-light);
-  --accent-border:   var(--accent-border-light);
-  --badge-border:    var(--badge-border-light);
-  --border:          var(--border-light);
-  --border-hover:    var(--border-hover-light);
-  --card-sheen:      var(--card-sheen-light);
-  --hero-glow:       var(--hero-glow-light);
-  --shadow-sm:       var(--shadow-sm-light);
-  --shadow-md:       var(--shadow-md-light);
-  --shadow-lg:       var(--shadow-lg-light);
+  --bg-primary:          var(--bg-primary-light);
+  --bg-surface:          var(--bg-surface-light);
+  --bg-secondary:        var(--bg-secondary-light);
+  --bg-card:             var(--bg-card-light);
+  --bg-card-elevated:    var(--bg-card-elevated-light);
+  --bg-tag:              var(--bg-tag-light);
+  --text-primary:        var(--text-primary-light);
+  --text-secondary:      var(--text-secondary-light);
+  --text-tertiary:       var(--text-tertiary-light);
+  --btn-primary-bg:      var(--btn-primary-bg-light);
+  --btn-primary-bg-hover:var(--btn-primary-bg-hover-light);
+  --btn-primary-text:    var(--btn-primary-text-light);
+  --accent:              var(--accent-light);
+  --accent-hover:        var(--accent-hover-light);
+  --accent-soft:         var(--accent-soft-light);
+  --accent-border:       var(--accent-border-light);
+  --badge-border:        var(--badge-border-light);
+  --border:              var(--border-light);
+  --border-hover:        var(--border-hover-light);
+  --card-sheen:          var(--card-sheen-light);
+  --hero-glow:           var(--hero-glow-light);
+  --shadow-sm:           var(--shadow-sm-light);
+  --shadow-md:           var(--shadow-md-light);
+  --shadow-lg:           var(--shadow-lg-light);
 
   --radius-sm:       8px;
   --radius-md:       12px;
@@ -84,24 +102,30 @@
 :root[data-theme="dark"],
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {
   color-scheme: dark;
-  --bg-primary:      var(--bg-primary-dark);
-  --bg-secondary:    var(--bg-secondary-dark);
-  --bg-card:         var(--bg-card-dark);
-  --text-primary:    var(--text-primary-dark);
-  --text-secondary:  var(--text-secondary-dark);
-  --text-tertiary:   var(--text-tertiary-dark);
-  --accent:          var(--accent-dark);
-  --accent-hover:    var(--accent-hover-dark);
-  --accent-soft:     var(--accent-soft-dark);
-  --accent-border:   var(--accent-border-dark);
-  --badge-border:    var(--badge-border-dark);
-  --border:          var(--border-dark);
-  --border-hover:    var(--border-hover-dark);
-  --card-sheen:      var(--card-sheen-dark);
-  --hero-glow:       var(--hero-glow-dark);
-  --shadow-sm:       var(--shadow-sm-dark);
-  --shadow-md:       var(--shadow-md-dark);
-  --shadow-lg:       var(--shadow-lg-dark);
+  --bg-primary:          var(--bg-primary-dark);
+  --bg-surface:          var(--bg-surface-dark);
+  --bg-secondary:        var(--bg-secondary-dark);
+  --bg-card:             var(--bg-card-dark);
+  --bg-card-elevated:    var(--bg-card-elevated-dark);
+  --bg-tag:              var(--bg-tag-dark);
+  --text-primary:        var(--text-primary-dark);
+  --text-secondary:      var(--text-secondary-dark);
+  --text-tertiary:       var(--text-tertiary-dark);
+  --btn-primary-bg:      var(--btn-primary-bg-dark);
+  --btn-primary-bg-hover:var(--btn-primary-bg-hover-dark);
+  --btn-primary-text:    var(--btn-primary-text-dark);
+  --accent:              var(--accent-dark);
+  --accent-hover:        var(--accent-hover-dark);
+  --accent-soft:         var(--accent-soft-dark);
+  --accent-border:       var(--accent-border-dark);
+  --badge-border:        var(--badge-border-dark);
+  --border:              var(--border-dark);
+  --border-hover:        var(--border-hover-dark);
+  --card-sheen:          var(--card-sheen-dark);
+  --hero-glow:           var(--hero-glow-dark);
+  --shadow-sm:           var(--shadow-sm-dark);
+  --shadow-md:           var(--shadow-md-dark);
+  --shadow-lg:           var(--shadow-lg-dark);
 }
 
 :root[data-theme="light"],
@@ -111,47 +135,59 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) {
-    --bg-primary:      var(--bg-primary-dark);
-    --bg-secondary:    var(--bg-secondary-dark);
-    --bg-card:         var(--bg-card-dark);
-    --text-primary:    var(--text-primary-dark);
-    --text-secondary:  var(--text-secondary-dark);
-    --text-tertiary:   var(--text-tertiary-dark);
-    --accent:          var(--accent-dark);
-    --accent-hover:    var(--accent-hover-dark);
-    --accent-soft:     var(--accent-soft-dark);
-    --accent-border:   var(--accent-border-dark);
-    --badge-border:    var(--badge-border-dark);
-    --border:          var(--border-dark);
-    --border-hover:    var(--border-hover-dark);
-    --card-sheen:      var(--card-sheen-dark);
-    --hero-glow:       var(--hero-glow-dark);
-    --shadow-sm:       var(--shadow-sm-dark);
-    --shadow-md:       var(--shadow-md-dark);
-    --shadow-lg:       var(--shadow-lg-dark);
+    --bg-primary:          var(--bg-primary-dark);
+    --bg-surface:          var(--bg-surface-dark);
+    --bg-secondary:        var(--bg-secondary-dark);
+    --bg-card:             var(--bg-card-dark);
+    --bg-card-elevated:    var(--bg-card-elevated-dark);
+    --bg-tag:              var(--bg-tag-dark);
+    --text-primary:        var(--text-primary-dark);
+    --text-secondary:      var(--text-secondary-dark);
+    --text-tertiary:       var(--text-tertiary-dark);
+    --btn-primary-bg:      var(--btn-primary-bg-dark);
+    --btn-primary-bg-hover:var(--btn-primary-bg-hover-dark);
+    --btn-primary-text:    var(--btn-primary-text-dark);
+    --accent:              var(--accent-dark);
+    --accent-hover:        var(--accent-hover-dark);
+    --accent-soft:         var(--accent-soft-dark);
+    --accent-border:       var(--accent-border-dark);
+    --badge-border:        var(--badge-border-dark);
+    --border:              var(--border-dark);
+    --border-hover:        var(--border-hover-dark);
+    --card-sheen:          var(--card-sheen-dark);
+    --hero-glow:           var(--hero-glow-dark);
+    --shadow-sm:           var(--shadow-sm-dark);
+    --shadow-md:           var(--shadow-md-dark);
+    --shadow-lg:           var(--shadow-lg-dark);
   }
 }
 
 @supports (color: light-dark(white, black)) {
   :root {
-    --bg-primary:      light-dark(var(--bg-primary-light), var(--bg-primary-dark));
-    --bg-secondary:    light-dark(var(--bg-secondary-light), var(--bg-secondary-dark));
-    --bg-card:         light-dark(var(--bg-card-light), var(--bg-card-dark));
-    --text-primary:    light-dark(var(--text-primary-light), var(--text-primary-dark));
-    --text-secondary:  light-dark(var(--text-secondary-light), var(--text-secondary-dark));
-    --text-tertiary:   light-dark(var(--text-tertiary-light), var(--text-tertiary-dark));
-    --accent:          light-dark(var(--accent-light), var(--accent-dark));
-    --accent-hover:    light-dark(var(--accent-hover-light), var(--accent-hover-dark));
-    --accent-soft:     light-dark(var(--accent-soft-light), var(--accent-soft-dark));
-    --accent-border:   light-dark(var(--accent-border-light), var(--accent-border-dark));
-    --badge-border:    light-dark(var(--badge-border-light), var(--badge-border-dark));
-    --border:          light-dark(var(--border-light), var(--border-dark));
-    --border-hover:    light-dark(var(--border-hover-light), var(--border-hover-dark));
-    --card-sheen:      light-dark(var(--card-sheen-light), var(--card-sheen-dark));
-    --hero-glow:       light-dark(var(--hero-glow-light), var(--hero-glow-dark));
-    --shadow-sm:       light-dark(var(--shadow-sm-light), var(--shadow-sm-dark));
-    --shadow-md:       light-dark(var(--shadow-md-light), var(--shadow-md-dark));
-    --shadow-lg:       light-dark(var(--shadow-lg-light), var(--shadow-lg-dark));
+    --bg-primary:          light-dark(var(--bg-primary-light), var(--bg-primary-dark));
+    --bg-surface:          light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+    --bg-secondary:        light-dark(var(--bg-secondary-light), var(--bg-secondary-dark));
+    --bg-card:             light-dark(var(--bg-card-light), var(--bg-card-dark));
+    --bg-card-elevated:    light-dark(var(--bg-card-elevated-light), var(--bg-card-elevated-dark));
+    --bg-tag:              light-dark(var(--bg-tag-light), var(--bg-tag-dark));
+    --text-primary:        light-dark(var(--text-primary-light), var(--text-primary-dark));
+    --text-secondary:      light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+    --text-tertiary:       light-dark(var(--text-tertiary-light), var(--text-tertiary-dark));
+    --btn-primary-bg:      light-dark(var(--btn-primary-bg-light), var(--btn-primary-bg-dark));
+    --btn-primary-bg-hover:light-dark(var(--btn-primary-bg-hover-light), var(--btn-primary-bg-hover-dark));
+    --btn-primary-text:    light-dark(var(--btn-primary-text-light), var(--btn-primary-text-dark));
+    --accent:              light-dark(var(--accent-light), var(--accent-dark));
+    --accent-hover:        light-dark(var(--accent-hover-light), var(--accent-hover-dark));
+    --accent-soft:         light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+    --accent-border:       light-dark(var(--accent-border-light), var(--accent-border-dark));
+    --badge-border:        light-dark(var(--badge-border-light), var(--badge-border-dark));
+    --border:              light-dark(var(--border-light), var(--border-dark));
+    --border-hover:        light-dark(var(--border-hover-light), var(--border-hover-dark));
+    --card-sheen:          light-dark(var(--card-sheen-light), var(--card-sheen-dark));
+    --hero-glow:           light-dark(var(--hero-glow-light), var(--hero-glow-dark));
+    --shadow-sm:           light-dark(var(--shadow-sm-light), var(--shadow-sm-dark));
+    --shadow-md:           light-dark(var(--shadow-md-light), var(--shadow-md-dark));
+    --shadow-lg:           light-dark(var(--shadow-lg-light), var(--shadow-lg-dark));
   }
 }
 
@@ -492,7 +528,7 @@ body:not(.in-hero) .nav-links a:is(:target-current, .target-current)::after {
   margin-bottom: 1.5rem;
   border-radius: 100px;
   border: 1px solid var(--border);
-  background-color: var(--bg-card);
+  background-color: var(--bg-card-elevated);
   box-shadow: var(--shadow-sm);
   color: var(--text-tertiary);
   font-size: 0.78rem;
@@ -501,19 +537,20 @@ body:not(.in-hero) .nav-links a:is(:target-current, .target-current)::after {
 }
 
 .hero-headline {
-  font-size: clamp(2.125rem, 1.35rem + 3.2vw, 3.25rem);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
   color: var(--text-primary);
-  max-width: 760px;
+  max-width: 720px;
   margin: 0 auto 1.25rem;
   text-wrap: balance;
 }
 
 .hero-headline span {
-  background: linear-gradient(180deg, var(--text-primary) 18%, var(--text-secondary) 100%);
-  background: linear-gradient(180deg var(--in-oklab), var(--text-primary) 18%, var(--text-secondary) 100%);
+  color: var(--text-secondary);
+  background: linear-gradient(180deg, var(--text-primary) 0%, var(--accent) 100%);
+  background: linear-gradient(180deg var(--in-oklab), var(--text-primary) 0%, var(--accent) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -533,22 +570,22 @@ body:not(.in-hero) .nav-links a:is(:target-current, .target-current)::after {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-block-size: 44px;
-  background-color: var(--bg-card);
-  color: var(--text-primary);
+  min-block-size: 46px;
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
   font-size: 0.9375rem;
-  font-weight: 500;
+  font-weight: 550;
   padding: 12px 24px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  transition: background-color var(--transition-fast), transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
-  box-shadow: var(--card-sheen), var(--shadow-sm);
+  border: 1px solid transparent;
+  transition: background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+  box-shadow: var(--shadow-sm);
 }
 
 .hero-cta:hover {
-  border-color: var(--border-hover);
+  background-color: var(--btn-primary-bg-hover);
   transform: translateY(-1px);
-  box-shadow: var(--card-sheen), var(--shadow-md);
+  box-shadow: var(--shadow-md);
 }
 
 .hero-cta svg {
@@ -570,7 +607,7 @@ main > section + section {
   position: relative;
 }
 
-main > section + section::before {
+main > section + section:not(.about):not(.contact)::before {
   content: "";
   position: absolute;
   top: 0;
@@ -593,17 +630,17 @@ main > section + section::before {
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-tertiary);
-  margin-bottom: 0.75rem;
+  color: var(--accent);
+  margin-bottom: 0.65rem;
 }
 
 .section-title {
-  font-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+  font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.35rem);
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: var(--text-primary);
   margin-bottom: 0.75rem;
-  line-height: 1.2;
+  line-height: 1.16;
   text-wrap: balance;
 }
 
@@ -635,8 +672,7 @@ main > section + section::before {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  box-shadow: var(--card-sheen);
-  transition: border-color var(--transition-med), box-shadow var(--transition-med), transform var(--transition-med);
+  transition: background-color var(--transition-med), border-color var(--transition-med), box-shadow var(--transition-med), transform var(--transition-med);
   cursor: default;
   position: relative;
   overflow: hidden;
@@ -654,9 +690,10 @@ main > section + section::before {
 }
 
 .app-card:hover {
+  background-color: var(--bg-card-elevated);
   border-color: var(--border-hover);
-  box-shadow: var(--card-sheen), var(--shadow-lg);
-  transform: translateY(-3px);
+  box-shadow: var(--card-sheen), var(--shadow-md);
+  transform: translateY(-2px);
 }
 
 .app-card:hover::before {
@@ -665,6 +702,7 @@ main > section + section::before {
 
 .app-card-featured {
   container-type: inline-size;
+  background-color: var(--bg-card-elevated);
   border-color: var(--accent-border);
   box-shadow: var(--card-sheen), var(--shadow-md);
 }
@@ -700,7 +738,7 @@ main > section + section::before {
   padding: 14px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
-  background-color: var(--bg-primary);
+  background-color: var(--bg-surface);
   background-image: radial-gradient(var(--border) 1px, transparent 1px);
   background-size: 14px 14px;
 }
@@ -711,7 +749,7 @@ main > section + section::before {
   padding: 12px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
-  background-color: var(--bg-card);
+  background-color: var(--bg-card-elevated);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -800,7 +838,7 @@ main > section + section::before {
   padding: 4px 10px;
   border: 1px solid var(--badge-border);
   border-radius: 100px;
-  background-color: var(--bg-primary);
+  background-color: var(--accent-soft);
   color: var(--accent);
   font-size: 0.7rem;
   font-weight: 600;
@@ -810,13 +848,15 @@ main > section + section::before {
 
 .app-card-muted {
   border-style: dashed;
-  background-color: var(--bg-secondary);
+  background-color: transparent;
 }
 
 .app-card-top {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.9rem;
   padding-right: 6.25rem;
 }
 
@@ -825,13 +865,14 @@ main > section + section::before {
 }
 
 .app-icon {
-  width: 56px;
-  height: 56px;
-  border-radius: 14px;
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
   overflow: hidden;
   flex-shrink: 0;
   box-shadow: var(--shadow-sm);
   border: 1px solid var(--border);
+  background-color: var(--bg-card-elevated);
 }
 
 .app-icon picture,
@@ -843,23 +884,23 @@ main > section + section::before {
 }
 
 .app-icon-placeholder {
-  width: 56px;
-  height: 56px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, var(--accent) 0%, #60A5FA 100%);
-  color: #FFFFFF;
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: var(--shadow-sm);
 }
 
 .app-name {
-  font-size: 1.1rem;
+  font-size: 1.075rem;
   font-weight: 600;
   color: var(--text-primary);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
 .app-platform {
@@ -870,31 +911,37 @@ main > section + section::before {
 }
 
 .app-description {
+  position: relative;
+  z-index: 1;
   font-size: 0.92rem;
   color: var(--text-secondary);
-  line-height: 1.6;
+  line-height: 1.62;
   flex-grow: 1;
   text-wrap: pretty;
 }
 
 .app-tags {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 6px;
 }
 
 .tag {
-  font-size: 0.69rem;
+  font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0.01em;
-  padding: 3px 8.5px;
-  border-radius: 100px;
-  border: 1px solid var(--border);
-  color: var(--text-tertiary);
-  background-color: var(--bg-primary);
+  padding: 3.5px 9px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  background-color: var(--bg-tag);
 }
 
 .app-card-footer {
+  position: relative;
+  z-index: 1;
   margin-top: 4px;
   padding-top: 1rem;
   border-top: 1px solid var(--border);
@@ -944,15 +991,21 @@ main > section + section::before {
   color: var(--text-tertiary);
 }
 
-/* ---------- About Section ---------- */
+/* ---------- About Section (Tonal Band) ---------- */
+.about {
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
 .about-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 3.5rem;
   align-items: center;
 }
 
-.about-text .section-label { margin-bottom: 0.75rem; }
+.about-text .section-label { margin-bottom: 0.65rem; }
 .about-text .section-title { margin-bottom: 1.25rem; }
 
 .about-body {
@@ -960,22 +1013,22 @@ main > section + section::before {
   color: var(--text-secondary);
   line-height: 1.75;
   margin-bottom: 1rem;
-  max-width: 58ch;
+  max-width: 56ch;
   text-wrap: pretty;
 }
 
 .tech-stack {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 7px;
   margin-top: 1.5rem;
 }
 
 .tech-stack span {
   padding: 5px 11px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background-color: var(--bg-secondary);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background-color: var(--bg-tag);
   color: var(--text-secondary);
   font-size: 0.78rem;
   font-weight: 500;
@@ -1020,7 +1073,7 @@ main > section + section::before {
 }
 
 .stack-card-3 {
-  background-color: var(--bg-card);
+  background-color: var(--bg-card-elevated);
   box-shadow: var(--card-sheen), var(--shadow-md);
   top: 6px;
   left: 6px;
@@ -1119,18 +1172,33 @@ main > section + section::before {
   padding: 10px 18px;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  background-color: var(--bg-primary);
+  background-color: var(--bg-card-elevated);
   font-size: 0.9rem;
   font-weight: 500;
   color: var(--text-secondary);
-  transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
+  transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .social-link:hover {
   color: var(--text-primary);
   border-color: var(--border-hover);
-  background-color: var(--bg-secondary);
   transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.social-link-primary {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border-color: transparent;
+  font-weight: 550;
+  box-shadow: var(--shadow-sm);
+}
+
+.social-link-primary:hover {
+  background-color: var(--btn-primary-bg-hover);
+  color: var(--btn-primary-text);
+  border-color: transparent;
+  box-shadow: var(--shadow-md);
 }
 
 .social-link svg {
@@ -1211,6 +1279,21 @@ main > section + section::before {
   .theme-toggle:hover,
   .hero-cta:hover svg {
     transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .tag,
+  .tech-stack span,
+  .hero-cta,
+  .social-link-primary {
+    border-color: CanvasText;
+  }
+
+  .hero-headline span {
+    background: none;
+    -webkit-text-fill-color: CanvasText;
+    color: CanvasText;
   }
 }
 
