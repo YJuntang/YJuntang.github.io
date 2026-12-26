@@ -53,7 +53,7 @@
       colorMeta.content = stored || 'light dark';
     }
     if (themeColorMeta) {
-      themeColorMeta.content = (stored || getSystemScheme()) === 'dark' ? '#111113' : '#FAFAFA';
+      themeColorMeta.content = (stored || getSystemScheme()) === 'dark' ? '#151514' : '#FFFFFF';
     }
   }
 
@@ -82,95 +82,5 @@
       syncThemeMeta();
     }
   });
-
-  // ── Scrollspy Active Section Tracking ────────────────────────
-
-  const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
-  const sections = Array.from(document.querySelectorAll('main section[id]'));
-  const heroEl   = document.getElementById('hero');
-
-  function updateHeroState() {
-    if (!heroEl) return;
-    const rect = heroEl.getBoundingClientRect();
-    document.body.classList.toggle('in-hero', rect.bottom > window.innerHeight * 0.48);
-  }
-
-  if (navLinks.length > 0 && sections.length > 0) {
-    updateHeroState();
-    window.addEventListener('scroll', updateHeroState, { passive: true });
-
-    if (window.CSS && CSS.supports('scroll-target-group: auto')) {
-      const syncAriaCurrent = function () {
-        updateHeroState();
-        const inHero = document.body.classList.contains('in-hero');
-        const current = inHero ? null : document.querySelector('.nav-links a:target-current');
-        navLinks.forEach(function (link) {
-          if (link === current) {
-            link.setAttribute('aria-current', 'true');
-          } else {
-            link.removeAttribute('aria-current');
-          }
-        });
-      };
-
-      syncAriaCurrent();
-      document.addEventListener('scrollend', syncAriaCurrent, { passive: true });
-      window.addEventListener('hashchange', syncAriaCurrent);
-    } else if ('IntersectionObserver' in window) {
-      const setActiveLink = function (id) {
-        navLinks.forEach(function (link) {
-          const isActive = link.getAttribute('href') === '#' + id;
-          link.classList.toggle('target-current', isActive);
-          if (isActive) {
-            link.setAttribute('aria-current', 'true');
-          } else {
-            link.removeAttribute('aria-current');
-          }
-        });
-      };
-
-      const spyObserver = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              setActiveLink(entry.target.id);
-            }
-          });
-        },
-        { rootMargin: '-40% 0px -50% 0px', threshold: 0 }
-      );
-
-      sections.forEach(function (section) {
-        spyObserver.observe(section);
-      });
-    }
-  }
-
-  // ── Scroll-triggered Animations (Progressive Enhancement) ────
-
-  const animatedEls = document.querySelectorAll('.animate-on-scroll');
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (!prefersReducedMotion && 'IntersectionObserver' in window && animatedEls.length > 0) {
-    const viewportThreshold = window.innerHeight * 0.92;
-    const observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.remove('is-hidden');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-    );
-
-    animatedEls.forEach(function (el) {
-      if (el.getBoundingClientRect().top > viewportThreshold) {
-        el.classList.add('is-hidden');
-        observer.observe(el);
-      }
-    });
-  }
 
 })();
